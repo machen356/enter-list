@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "相亲娱乐清单 — 36 件让两个人自然熟起来的小事",
+  "description": "马琛 × 彭景鑫的相亲娱乐清单 — 20 件约会小事",
   "engines": {
     "node": ">=20.19.0"
   },

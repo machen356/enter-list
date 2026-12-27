@@ -13,7 +13,7 @@ export function Footer({ onDraw, onAdd }: FooterProps) {
           </span>
           <div>
             <p className="footer-name">相亲娱乐清单</p>
-            <p className="footer-tagline">给每一次见面，多一个好玩的选择。</p>
+            <p className="footer-tagline">马琛和彭景鑫的约会小事清单。</p>
           </div>
         </div>
 
@@ -40,7 +40,7 @@ export function Footer({ onDraw, onAdd }: FooterProps) {
 
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} EnterList · 相亲娱乐清单</span>
-        <span className="footer-domain">demo.enterlist.ai</span>
+        <span className="footer-domain">马琛 &amp; 彭景鑫</span>
       </div>
     </footer>
   );

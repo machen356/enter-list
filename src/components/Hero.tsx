@@ -84,7 +84,7 @@ export function Hero({ totalIdeas, onDraw, onOpenDetail }: HeroProps) {
         <div className="hero-copy">
           <p className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            给相亲加点好玩 · 36 个编辑精选提案
+            马琛 × 彭景鑫 · 专属约会清单
           </p>
 
           <h1 id="hero-title" className="hero-title">
@@ -117,8 +117,7 @@ export function Hero({ totalIdeas, onDraw, onOpenDetail }: HeroProps) {
           </h1>
 
           <p className="hero-lead">
-            从第一次见面的破冰，到一起出逃的周末——{totalIdeas}{' '}
-            件不费力、不踩雷的小事。挑一个今晚就出发，或者，把选择交给手气。
+            给马琛和彭景鑫的 {totalIdeas} 件不费力、不踩雷的小事。挑一个今晚就出发，或者，把选择交给手气。
           </p>
 
           <div className="hero-cta">
@@ -157,11 +156,11 @@ export function Hero({ totalIdeas, onDraw, onOpenDetail }: HeroProps) {
             <i />
           </div>
 
-          <article className="hero-ticket" aria-label="本周编辑推荐">
+          <article className="hero-ticket" aria-label="给马琛和彭景鑫的推荐">
             <div className="ticket-top">
               <span className="ticket-kicker">
                 <Sparkles size={13} strokeWidth={2.2} aria-hidden="true" />
-                本周编辑推荐
+                给马琛 &amp; 彭景鑫的推荐
               </span>
               <span className="ticket-no">
                 NO. {String(idea.no ?? 0).padStart(2, '0')} / {totalIdeas}
@@ -213,7 +212,7 @@ export function Hero({ totalIdeas, onDraw, onOpenDetail }: HeroProps) {
             <div className="ticket-perf" aria-hidden="true" />
             <div className="ticket-stub">
               <div className="stub-copy">
-                <span className="stub-label">ADMIT TWO · 两人同行</span>
+                <span className="stub-label">ADMIT TWO · 马琛 &amp; 彭景鑫</span>
                 <span className="stub-text">有效期：心动的时候</span>
               </div>
               <span className="barcode" aria-hidden="true" />

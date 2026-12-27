@@ -8,7 +8,7 @@ export type BudgetFilter = 'all' | 'under100' | '100to200' | 'over200';
 
 export interface Idea {
   id: string;
-  /** 编辑精选提案的编号；自定义点子没有编号 */
+  /** 清单提案的编号；自定义点子没有编号 */
   no?: number;
   category: CategoryId;
   title: string;

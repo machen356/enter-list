@@ -15,7 +15,7 @@ export function Header({ onDraw, onAdd }: HeaderProps) {
           </span>
           <span className="brand-text">
             <span className="brand-name">相亲娱乐清单</span>
-            <span className="brand-sub">ENTERLIST · DATE PLAYBOOK</span>
+            <span className="brand-sub">马琛 × 彭景鑫 · DATE PLAYBOOK</span>
           </span>
         </a>
 

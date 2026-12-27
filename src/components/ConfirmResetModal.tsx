@@ -31,7 +31,7 @@ export function ConfirmResetModal({ doneCount, customCount, onClose, onConfirm }
         </span>
         <h2 id="reset-title">清空全部记录？</h2>
         <p id="reset-desc">
-          {detail || '所有打卡记录和自定义点子'}都会被清空，而且无法恢复。清单里的编辑精选提案会保留。
+          {detail || '所有打卡记录和自定义点子'}都会被清空，而且无法恢复。清单里的提案会保留。
         </p>
       </div>
       <div className="confirm-actions">

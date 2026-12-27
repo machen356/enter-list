@@ -44,7 +44,7 @@ export function AddIdeaModal({ initialCategory = 'city', onClose, onSubmit }: Ad
         <div className="form-head">
           <span className="kicker kicker-plain">ADD YOUR OWN</span>
           <h2 id="add-title">添一个你们的私藏点子</h2>
-          <p id="add-sub">清单里没有的玩法，自己写上去。它会和编辑精选一起，出现在清单和打卡簿里。</p>
+          <p id="add-sub">清单里没有的玩法，自己写上去。它会和清单里的其他提案一起，出现在清单和打卡簿里。</p>
         </div>
 
         <div className="field">

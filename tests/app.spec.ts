@@ -20,21 +20,23 @@ async function readStoredState(page: Page) {
   }, STORAGE_KEY);
 }
 
-test('首页渲染 36 个提案、加载更多与无横向溢出', async ({ page }) => {
+test('首页渲染 20 个提案、专属名字、加载更多与无横向溢出', async ({ page }) => {
   const errors = await openHome(page);
 
+  await expect(page.locator('.hero')).toContainText('马琛 × 彭景鑫');
+  await expect(page.locator('.hero')).toContainText('马琛和彭景鑫的 20 件');
   await expect(page.locator('.idea-card')).toHaveCount(9);
-  await expect(page.locator('.ledger-count-total')).toHaveText('/ 36');
+  await expect(page.locator('.ledger-count-total')).toHaveText('/ 20');
   await expect(page.locator('.filter-tab').first()).toContainText('全部');
-  await expect(page.locator('.filter-tab').first()).toContainText('36');
+  await expect(page.locator('.filter-tab').first()).toContainText('20');
 
+  await expect(page.locator('.idea-card').first()).toContainText('去唱KTV');
   const loadMore = page.getByRole('button', { name: /再翻 9 个提案/ });
   await loadMore.click();
   await expect(page.locator('.idea-card')).toHaveCount(18);
-  await page.getByRole('button', { name: /再翻 9 个提案/ }).click();
-  await expect(page.locator('.idea-card')).toHaveCount(27);
-  await page.getByRole('button', { name: /再翻 9 个提案/ }).click();
-  await expect(page.locator('.idea-card')).toHaveCount(36);
+  await page.getByRole('button', { name: /再翻 2 个提案/ }).click();
+  await expect(page.locator('.idea-card')).toHaveCount(20);
+  await expect(page.locator('.idea-card').last()).toContainText('去撸猫馆');
   await expect(page.getByRole('button', { name: /再翻/ })).toHaveCount(0);
 
   const overflow = await page.evaluate(() => ({
@@ -50,21 +52,21 @@ test('打卡会更新进度、提示并持久化到本机', async ({ page }) => 
   await openHome(page);
 
   await expect(page.locator('.ledger-count-done')).toHaveText('00');
-  await page.getByRole('button', { name: '打卡：咖啡盲品局' }).click();
+  await page.getByRole('button', { name: '打卡：去唱KTV' }).click();
 
   await expect(page.locator('.ledger-count-done')).toHaveText('01');
-  await expect(page.locator('.ledger-percent')).toHaveText('3%');
-  await expect(page.getByRole('button', { name: '已打卡：咖啡盲品局（取消打卡）' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.toast')).toContainText('已打卡《咖啡盲品局》');
-  await expect(page.locator('.ledger-cat').first()).toContainText('1/6');
+  await expect(page.locator('.ledger-percent')).toHaveText('5%');
+  await expect(page.getByRole('button', { name: '已打卡：去唱KTV（取消打卡）' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.toast')).toContainText('已打卡《去唱KTV》');
+  await expect(page.locator('.ledger-cat').first()).toContainText('1/4');
 
   await page.reload();
   await expect(page.locator('.ledger-count-done')).toHaveText('01');
-  await expect(page.getByRole('button', { name: '已打卡：咖啡盲品局（取消打卡）' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '已打卡：去唱KTV（取消打卡）' })).toBeVisible();
 
-  await page.getByRole('button', { name: '已打卡：咖啡盲品局（取消打卡）' }).click();
+  await page.getByRole('button', { name: '已打卡：去唱KTV（取消打卡）' }).click();
   await expect(page.locator('.ledger-count-done')).toHaveText('00');
-  await expect(page.locator('.toast')).toContainText('已取消打卡《咖啡盲品局》');
+  await expect(page.locator('.toast')).toContainText('已取消打卡《去唱KTV》');
 
   await page.reload();
   await expect(page.locator('.ledger-count-done')).toHaveText('00');
@@ -83,17 +85,17 @@ test('分类、预算、社恐友好与关键词筛选联动', async ({ page }) 
   await expect(page.locator('.filter-summary p')).toContainText('找到 0 个提案');
 
   await page.getByRole('button', { name: '清空全部筛选' }).last().click();
-  await expect(page.locator('.filter-summary p')).toContainText('找到 36 个提案');
+  await expect(page.locator('.filter-summary p')).toContainText('找到 20 个提案');
 
   await page.getByLabel('人均预算').selectOption('over200');
   await expect(page.locator('.idea-card')).toHaveCount(1);
-  await expect(page.locator('.idea-card')).toContainText('双人陶艺拉坯');
+  await expect(page.locator('.idea-card')).toContainText('去游乐场');
   await page.getByLabel('人均预算').selectOption('all');
 
   await page.getByRole('button', { name: '只看社恐友好' }).click();
   await expect(page.getByRole('button', { name: '只看社恐友好' })).toHaveAttribute('aria-pressed', 'true');
   await page.locator('.filter-tab', { hasText: '宅家慢聊' }).click();
-  await expect(page.locator('.idea-card')).toHaveCount(3);
+  await expect(page.locator('.idea-card')).toHaveCount(2);
   await expect(page.locator('.filter-summary p')).toContainText('社恐友好');
 
   await page.getByRole('button', { name: '清空筛选' }).click();
@@ -102,7 +104,7 @@ test('分类、预算、社恐友好与关键词筛选联动', async ({ page }) 
   const cards = page.locator('.idea-card');
   const count = await cards.count();
   expect(count).toBeGreaterThan(0);
-  await expect(page.locator('.idea-card', { hasText: '咖啡盲品局' })).toHaveCount(1);
+  await expect(page.locator('.idea-card', { hasText: '去咖啡馆' })).toHaveCount(1);
 
   await page.getByLabel('搜索提案').fill('火星蹦极不存在的关键词');
   await expect(page.locator('.empty-state')).toBeVisible();
@@ -113,16 +115,16 @@ test('分类、预算、社恐友好与关键词筛选联动', async ({ page }) 
 test('详情弹窗展示玩法，支持 Esc 关闭、焦点归还与弹窗内打卡', async ({ page }) => {
   await openHome(page);
 
-  const titleButton = page.getByRole('button', { name: '咖啡盲品局', exact: true });
+  const titleButton = page.getByRole('button', { name: '去唱KTV', exact: true });
   await titleButton.click();
 
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('heading', { name: '咖啡盲品局' })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: '去唱KTV' })).toBeVisible();
   await expect(dialog.locator('.detail-steps li')).toHaveCount(3);
   await expect(dialog.locator('.detail-tip')).toContainText('防冷场小锦囊');
-  await expect(dialog).toContainText('约 45 分钟');
-  await expect(dialog).toContainText('约 ¥45');
+  await expect(dialog).toContainText('约 3 小时');
+  await expect(dialog).toContainText('约 ¥80');
 
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
@@ -136,7 +138,7 @@ test('详情弹窗展示玩法，支持 Esc 关闭、焦点归还与弹窗内打
   await expect(dialog.getByRole('button', { name: '取消打卡', exact: true })).toBeVisible();
   await page.getByRole('button', { name: '先收着' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: '已打卡：咖啡盲品局（取消打卡）' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '已打卡：去唱KTV（取消打卡）' })).toBeVisible();
   await expect(page.locator('.ledger-count-done')).toHaveText('01');
 });
 
@@ -167,7 +169,7 @@ test('手气抽签：换一个、抽中打卡并避开已打卡提案', async ({
   await expect(page.locator('.toast')).toContainText(secondPick);
 
   await page.locator('.header-actions .draw-btn').click();
-  await expect(page.getByRole('dialog')).toContainText('从 35 个还没打卡的提案里');
+  await expect(page.getByRole('dialog')).toContainText('从 19 个还没打卡的提案里');
   await expect(page.locator('.draw-card')).toHaveClass(/is-result/, { timeout: 4_000 });
   const thirdPick = (await page.locator('.draw-card-title').innerText()).trim();
   expect(thirdPick).not.toBe(secondPick);
@@ -191,11 +193,11 @@ test('添加自定义点子：必填校验、分类归档、持久化与删除',
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('.toast')).toContainText('已收进「周末出逃」');
   await expect(page.locator('.filter-tab.is-active')).toContainText('周末出逃');
-  await expect(page.locator('.filter-tab.is-active')).toContainText('7');
+  await expect(page.locator('.filter-tab.is-active')).toContainText('3');
   await expect(page.locator('.idea-card').first()).toContainText('去江边放一次风筝');
   await expect(page.locator('.idea-card').first()).toContainText('MY IDEA');
-  await expect(page.locator('.ledger-count-total')).toHaveText('/ 37');
-  await expect(page.locator('.filter-tab').first()).toContainText('37');
+  await expect(page.locator('.ledger-count-total')).toHaveText('/ 21');
+  await expect(page.locator('.filter-tab').first()).toContainText('21');
 
   await page.reload();
   await page.getByLabel('搜索提案').fill('风筝');
@@ -213,7 +215,7 @@ test('添加自定义点子：必填校验、分类归档、持久化与删除',
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('.toast')).toContainText('已删除自定义点子');
   await expect(page.locator('.empty-state')).toBeVisible();
-  await expect(page.locator('.ledger-count-total')).toHaveText('/ 36');
+  await expect(page.locator('.ledger-count-total')).toHaveText('/ 20');
   await expect(page.locator('.ledger-count-done')).toHaveText('00');
 
   const stored = await readStoredState(page);
@@ -224,7 +226,7 @@ test('添加自定义点子：必填校验、分类归档、持久化与删除',
 test('重置记录需要二次确认，取消则保留数据', async ({ page }) => {
   await openHome(page);
 
-  await page.getByRole('button', { name: '打卡：咖啡盲品局' }).click();
+  await page.getByRole('button', { name: '打卡：去唱KTV' }).click();
   await page.locator('.ledger-reset').click();
   let dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
