@@ -4,7 +4,8 @@
 
 一个给相亲与约会加一点好玩的娱乐清单：默认清单取自项目根目录的《娱乐清单.md》（20 项），覆盖破冰热身、城市漫游、餐桌时光、动手同乐、周末出逃、宅家慢聊 6 个场景，首页加入了马琛 × 彭景鑫的专属元素。每个提案都标好了时长、人均预算、适合阶段和「社恐友好」程度，支持打卡进度、随机抽签和自定义点子。
 
-- 目标站点：`https://demo.enterlist.ai`
+- 国内访问地址：`https://machen356.github.io/enter-list/`（GitHub Pages，push 到 `main` 自动部署）
+- Vercel 项目：`quick-summit-k28ptla`（已连接 GitHub，push 到 `main` 自动部署）
 - 当前进度：默认清单已替换为《娱乐清单.md》的 20 项，首页已加入「马琛 × 彭景鑫」专属元素
 - 数据存储：纯前端 `localStorage`，无需登录、无需环境变量、无后端依赖
 
@@ -74,6 +75,20 @@ npm run test:e2e   # Playwright 端到端测试（桌面 + 手机双端）
   - 将 `channel` 改为 `'msedge'`；或
   - 执行 `npx playwright install chromium` 后把 `channel` 改为 `'chromium'`。
 - 第 1 轮完成时：`npm run build` 通过，`npm run test:e2e` 14/14 通过。
+
+---
+
+## 部署到 GitHub Pages（国内访问）
+
+仓库已配置 `.github/workflows/deploy-pages.yml`：每次 push 到 `main`，GitHub Actions 会用 `VITE_BASE=/enter-list/` 构建并发布到 GitHub Pages：
+
+`https://machen356.github.io/enter-list/`
+
+本地模拟 Pages 构建：
+
+```bash
+VITE_BASE=/enter-list/ npm run build
+```
 
 ---
 

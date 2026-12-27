@@ -3,19 +3,20 @@
   "short_name": "相亲清单",
   "description": "马琛和彭景鑫的 20 件约会小事。",
   "lang": "zh-CN",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FAF8F5",
   "theme_color": "#7A4E32",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/apple-touch-icon.png",
+      "src": "./apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
     }

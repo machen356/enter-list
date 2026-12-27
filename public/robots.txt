@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://demo.enterlist.ai/sitemap.xml
+Sitemap: https://machen356.github.io/enter-list/sitemap.xml
