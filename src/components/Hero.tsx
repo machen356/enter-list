@@ -82,10 +82,15 @@ export function Hero({ totalIdeas, onDraw, onOpenDetail }: HeroProps) {
     <section className="hero" aria-labelledby="hero-title">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="eyebrow-dot" aria-hidden="true" />
-            马琛 × 彭景鑫 · 专属约会清单
-          </p>
+          <div className="hero-couple">
+            <p className="hero-couple-names">
+              马琛 <span className="hero-couple-x" aria-hidden="true">×</span> 彭景鑫
+            </p>
+            <p className="hero-couple-tag">
+              <span className="eyebrow-dot" aria-hidden="true" />
+              专属约会清单
+            </p>
+          </div>
 
           <h1 id="hero-title" className="hero-title">
             <span className="hero-title-line">相亲，也可以</span>
@@ -117,7 +122,7 @@ export function Hero({ totalIdeas, onDraw, onOpenDetail }: HeroProps) {
           </h1>
 
           <p className="hero-lead">
-            给马琛和彭景鑫的 {totalIdeas} 件不费力、不踩雷的小事。挑一个今晚就出发，或者，把选择交给手气。
+            给<strong>马琛</strong>和<strong>彭景鑫</strong>的 {totalIdeas} 件不费力、不踩雷的小事。挑一个今晚就出发，或者，把选择交给手气。
           </p>
 
           <div className="hero-cta">

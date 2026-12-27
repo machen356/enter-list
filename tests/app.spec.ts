@@ -23,7 +23,7 @@ async function readStoredState(page: Page) {
 test('首页渲染 20 个提案、专属名字、加载更多与无横向溢出', async ({ page }) => {
   const errors = await openHome(page);
 
-  await expect(page.locator('.hero')).toContainText('马琛 × 彭景鑫');
+  await expect(page.locator('.hero')).toContainText(/马琛\s*×\s*彭景鑫/);
   await expect(page.locator('.hero')).toContainText('马琛和彭景鑫的 20 件');
   await expect(page.locator('.idea-card')).toHaveCount(9);
   await expect(page.locator('.ledger-count-total')).toHaveText('/ 20');
