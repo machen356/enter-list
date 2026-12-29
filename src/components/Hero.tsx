@@ -84,7 +84,7 @@ export function Hero({ totalIdeas, onDraw, onOpenDetail }: HeroProps) {
         <div className="hero-copy">
           <div className="hero-couple">
             <p className="hero-couple-names">
-              马琛 <span className="hero-couple-x" aria-hidden="true">×</span> 彭景鑫
+              马琛 <span className="hero-couple-amp" aria-hidden="true">&amp;</span> 彭景鑫
             </p>
             <p className="hero-couple-tag">
               <span className="eyebrow-dot" aria-hidden="true" />
